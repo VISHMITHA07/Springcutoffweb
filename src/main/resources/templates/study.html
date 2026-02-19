@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Select Higher Study</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #2193b0, #6dd5ed);
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 40px 50px;
+            width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        form {
+            text-align: left;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            margin: 18px 0;
+            cursor: pointer;
+            color: #444;
+        }
+
+        input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            background-color: #2193b0;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #176d85;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>Select Higher Study</h2>
+
+    <form action="/form" method="get">
+
+        <label>
+            <input type="radio" name="course" value="engineering" required>
+            Engineering
+        </label>
+
+        <label>
+            <input type="radio" name="course" value="veterinary">
+            Medical / Veterinary / Paramedical
+        </label>
+
+        <label>
+            <input type="radio" name="course" value="agriculture">
+            Agriculture
+        </label>
+
+        <label>
+            <input type="radio" name="course" value="vocationalengineer">
+            Vocational Group Engineering
+        </label>
+
+        <button type="submit">Next</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

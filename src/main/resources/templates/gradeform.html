@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Form</title>
+    <style>
+        body {
+            font-family: Arial;
+             background: linear-gradient(to right, #2193b0, #6dd5ed);
+            text-align: center;
+
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            margin: 100px auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Enter Your Details</h2>
+    
+   <form action="/submit" method="post">
+
+    <input type="hidden" name="course" th:value="${course}">
+
+    <input type="text" name="name" placeholder="Enter Name" required><br>
+    <input type="number" name="std" placeholder="Enter Standard" required><br>
+
+    <!-- Show subjects dynamically -->
+    <div th:if="${course == 'engineering'}">
+        <input type="number" name="maths" placeholder="Enter Maths Mark" required><br>
+        <input type="number" name="phy" placeholder="Enter Physics Mark" required><br>
+        <input type="number" name="che" placeholder="Enter Chemistry Mark" required><br>
+    </div>
+
+    <div th:if="${course == 'veterinary'}">
+        <input type="number" name="bio" placeholder="Enter Biology Mark" required><br>
+        <input type="number" name="phy" placeholder="Enter Physics Mark" required><br>
+        <input type="number" name="che" placeholder="Enter Chemistry Mark" required><br>
+    </div>
+        <div th:if="${course == 'agriculture'}">
+         <input type="number" name="maths" placeholder="Enter Maths Mark" required><br>   
+        <input type="number" name="bio" placeholder="Enter Biology Mark" required><br>
+        <input type="number" name="phy" placeholder="Enter Physics Mark" required><br>
+        <input type="number" name="che" placeholder="Enter Chemistry Mark" required><br>
+    </div>
+    <div th:if="${course == 'vocationalengineer'}">
+        <input type="number" name="maths" placeholder="Enter Maths Mark" required><br>
+        <input type="number" name="vo1" placeholder="Enter VocationalTheory Mark" required><br>
+        <input type="number" name="vo2" placeholder="Enter VocationalPractical Mark" required><br>
+    </div>
+    <button type="submit">Submit</button>
+</form>
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Result</title>
+    <style>
+        body {
+            height: 100%;
+            margin-top: 50px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #2193b0, #6dd5ed);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px 50px;
+            border-radius: 15px;
+            width: 400px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            color: #333;
+        }
+
+        .card h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            color: #2193b0;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+            font-size: 18px;
+        }
+
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .value {
+            font-weight: 500;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Student Cutoff</h1>
+
+    <div class="row">
+        <div class="label">Name</div>
+        <div class="value"><span th:text="${name}"></span></div>
+    </div>
+   
+    <div class="row">
+        <div class="label">Standard</div>
+        <div class="value"><span th:text="${std}"></span></div>
+    </div>
+
+    <div class="row">
+        <div class="label">Cutoff</div>
+        <div class="value"><span th:text="${cutoff}"></span></div>
+    </div>
+
+</div>
+
+</body>
+</html>
